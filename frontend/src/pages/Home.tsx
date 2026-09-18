@@ -105,6 +105,21 @@ const PROJECTS = [
     stack: ["FastAPI", "Redis", "SQLite"],
     url: "https://fastapi.tiangolo.com/tutorial/",
   },
+
+  {
+    title: "Studio Arch",
+    description:
+      "A visual-first portfolio platform designed for an architect to present architectural projects, photography, studio information, and project case studies through a refined editorial interface. The platform combines a modern responsive frontend with a FastAPI backend, Firebase Firestore for content management, and Supabase for supporting services. Built with a focus on performance, responsive image presentation, maintainable architecture, and a seamless experience for showcasing architectural work.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "Firebase Firestore",
+      "Supabase",
+    ],
+    url: "https://studioarch-np.vercel.app",
+  },
 ];
 
 const BACKEND_SKILLS = [
