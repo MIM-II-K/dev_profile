@@ -126,6 +126,7 @@ const PROJECTS = [
       "FastAPI",
       "JWT",
     ],
+    url: "https://bhansa-pos.vercel.app",
   },
 
   {
