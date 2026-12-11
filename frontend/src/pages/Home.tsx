@@ -1,1168 +1,684 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
   Github,
   Linkedin,
   Mail,
-  Terminal,
-  Code2,
-  Server,
-  Database,
   Menu,
   X,
-  Globe,
-  Layers,
-  BookOpen,
-  Clock,
-  ArrowRight,
-  FileText,
   Download,
-  Briefcase,
-  GraduationCap,
-  Award,
-  Check,
-  Loader2,
+  CheckCircle2,
   AlertCircle,
-  SendHorizonal,
+  Loader2,
+  Code2,
+  Database,
+  Server,
+  Layers3,
+  ExternalLink,
 } from "lucide-react";
-import {
-  SiPython,
-  SiFastapi,
-  SiPostgresql,
-  SiDocker,
-  SiRedis,
-  SiSqlalchemy,
-  SiPydantic,
-  SiLinux,
-  SiReact,
-  SiVite,
-  SiBootstrap,
-  SiTypescript,
-} from "react-icons/si";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
-
 
 const PROJECTS = [
-  // ==========================================
-  // FEATURED PROJECTS — RECENT ENGINEERING WORK
-  // ==========================================
-
   {
-    title: "Lumniscate",
+    number: "01",
+    name: "Lumniscate",
+    category: "PRODUCT ENGINEERING",
     description:
-      "A configurable business software marketplace that allows businesses to explore software solutions, preview interactive demos, configure packages and add-ons, and request customized implementations. Built with a React and TypeScript frontend, FastAPI backend, and Supabase infrastructure. Focused on modular software delivery, configurable pricing, and a scalable marketplace architecture.",
-    stack: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "FastAPI",
-      "Supabase",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Alembic",
-    ],
+      "A configurable software marketplace that brings product discovery, interactive demonstrations, package selection and custom implementation requests into one experience.",
+    contribution:
+      "Designed the product experience and developed the frontend and backend architecture, including configurable solution data and database-backed services.",
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Supabase"],
     url: "https://lumniscate.vercel.app",
+    linkLabel: "Explore product",
+    featured: true,
   },
-
   {
-    title: "Hospital Management System",
+    number: "02",
+    name: "Payment Integration Lab",
+    category: "BACKEND ENGINEERING",
     description:
-      "A hospital management platform built around a modular backend architecture and centralized staff authentication. The project involves migrating from SQLite to Supabase PostgreSQL, implementing database migrations with Alembic, managing staff roles, and containerizing application services with Docker.",
-    stack: [
-      "Python",
-      "FastAPI",
-      "SQLAlchemy",
-      "PostgreSQL",
-      "Supabase",
-      "Alembic",
-      "Docker",
-    ],
+      "A payment-processing backend exploring the reliability requirements of online transactions and gateway integrations.",
+    contribution:
+      "Implemented order and payment-attempt models, eSewa sandbox integration, signed callback verification, idempotent processing and automated tests.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Pytest"],
+    featured: true,
   },
-
   {
-    title: "Payment Integration Lab",
+    number: "03",
+    name: "Hospital Management System",
+    category: "SYSTEM DEVELOPMENT",
     description:
-      "A backend payment processing system developed to explore reliable transaction lifecycles and payment gateway integration. Implements eSewa sandbox payments, order and payment attempt management, signed callback verification, idempotent transaction processing, and automated testing.",
-    stack: [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Alembic",
-      "eSewa",
-      "Pytest",
-    ],
+      "A modular hospital management application with staff authentication, role separation and relational data management.",
+    contribution:
+      "Worked on the SQLite-to-Supabase PostgreSQL migration, Alembic schema management, staff account workflows and Docker-based deployment.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Supabase", "Docker"],
+    featured: true,
   },
-
   {
-    title: "Restaurant POS System",
+    number: "04",
+    name: "Restaurant POS",
+    category: "FULL-STACK DEVELOPMENT",
     description:
-      "A restaurant point-of-sale and operations platform designed around a practical mobile-first workflow. Supports owner and kitchen staff roles, authentication, table-based order management, and coordination between restaurant operations and backend services.",
-    stack: [
-      "React",
-      "Vite",
-      "TypeScript",
-      "Express",
-      "FastAPI",
-      "JWT",
-    ],
+      "A restaurant operations application designed around practical table-based ordering and the coordination of front-of-house and kitchen workflows.",
+    contribution:
+      "Developed the application structure around owner and kitchen-staff roles, authentication and a mobile-oriented operating workflow.",
+    stack: ["React", "TypeScript", "Express", "FastAPI", "JWT"],
     url: "https://bhansa-pos.vercel.app",
+    linkLabel: "Explore application",
   },
-
   {
-    title: "NepalPay Municipal Billing",
+    number: "05",
+    name: "NepalPay Municipal Billing",
+    category: "SYSTEM CONCEPT",
     description:
-      "A municipal QR payment architecture designed to connect centralized merchant payment processing with ward-level billing identification. The proposed workflow maps payments to individual wards, billing subjects, and service issues while maintaining a centralized merchant arrangement.",
-    stack: [
-      "QR Payments",
-      "Payment Integration",
-      "Merchant Mapping",
-      "Database Architecture",
-      "Municipal Billing",
-    ],
+      "A proposed QR payment architecture for municipal billing with centralized merchant processing and ward-level payment identification.",
+    contribution:
+      "Developed the workflow and data-mapping concept for associating transactions with wards, billing subjects and service records.",
+    stack: ["QR Payments", "Payment Architecture", "Database Design"],
   },
-
-  // ==========================================
-  // PREVIOUS PROJECTS
-  // ==========================================
-
   {
-    title: "NGAU Bazaar",
+    number: "06",
+    name: "NGAU Bazaar",
+    category: "MARKETPLACE DEVELOPMENT",
     description:
-      "A culturally rooted e-commerce and marketplace platform focused on Magar traditions, organic products, and handmade crafts. The broader system explores marketplace functionality, user authentication, and real-time communication using WebSocket connections and Redis Pub/Sub.",
-    stack: [
-      "FastAPI",
-      "Django",
-      "React",
-      "PostgreSQL",
-      "Redis",
-      "WebSocket",
-      "Supabase",
-    ],
+      "A marketplace concept centred on traditional products, locally made crafts and organic goods.",
+    contribution:
+      "Explored the application architecture, marketplace workflows and real-time communication using WebSockets and Redis Pub/Sub.",
+    stack: ["FastAPI", "Django", "React", "PostgreSQL", "Redis"],
     url: "https://ngau-bazaar.vercel.app",
+    linkLabel: "View project",
   },
+];
 
+const EXPERTISE = [
   {
-    title: "Studio Arch",
+    number: "01",
+    icon: Server,
+    title: "Backend engineering",
     description:
-      "A visual-first portfolio platform designed for an architecture studio to showcase architectural projects, photography, and project case studies. Combines a responsive React frontend with a FastAPI backend, Firebase Firestore content management, and Supabase supporting services.",
-    stack: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "FastAPI",
-      "Firebase Firestore",
-      "Supabase",
-    ],
-    url: "https://studioarch-np.vercel.app",
+      "API development, application structure, authentication, request validation and service-layer design.",
+    technologies: ["Python", "FastAPI", "Pydantic", "SQLAlchemy"],
   },
-
   {
-    title: "AI Solutions",
+    number: "02",
+    icon: Database,
+    title: "Data & persistence",
     description:
-      "A web-based AI solutions platform exploring virtual assistant experiences and digital product prototyping. The project includes a web interface for presenting AI-oriented services and product information.",
-    stack: [
-      "React",
-      "Django",
-      "SQLite",
-      "JavaScript",
-    ],
-    url: "https://ai-solutions-ten.vercel.app",
+      "Relational data modelling, schema evolution, database integration and transaction-oriented workflows.",
+    technologies: ["PostgreSQL", "SQLite", "Redis", "Alembic"],
+  },
+  {
+    number: "03",
+    icon: Layers3,
+    title: "Application development",
+    description:
+      "Building responsive interfaces and connecting frontend applications to backend services.",
+    technologies: ["React", "TypeScript", "Vite", "REST APIs"],
+  },
+  {
+    number: "04",
+    icon: Code2,
+    title: "Development & delivery",
+    description:
+      "Containerised development, version control, automated testing and application deployment.",
+    technologies: ["Docker", "Git", "Pytest", "Linux"],
   },
 ];
 
+const LINKS = {
+  github: "https://github.com/MIM-II-K",
+  linkedin: "https://linkedin.com/in/ennzaen",
+  email: "ennzaen@gmail.com",
+};
 
-const BACKEND_SKILLS = [
-  { name: "Python", icon: SiPython, level: "Expert" },
-  { name: "FastAPI", icon: SiFastapi, level: "Expert" },
-  { name: "PostgreSQL", icon: SiPostgresql, level: "Advanced" },
-  { name: "Docker", icon: SiDocker, level: "Advanced" },
-  { name: "Redis", icon: SiRedis, level: "Advanced" },
-  { name: "SQLAlchemy", icon: SiSqlalchemy, level: "Advanced" },
-  { name: "Pydantic", icon: SiPydantic, level: "Expert" },
-  { name: "Linux", icon: SiLinux, level: "Advanced" },
-];
+const fadeUp = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
-const FRONTEND_SKILLS = [
-  { name: "React", icon: SiReact, level: "Proficient" },
-  { name: "React Native", icon: SiReact, level: "Proficient" },
-  { name: "TypeScript", icon: SiTypescript, level: "Proficient" },
-  { name: "Vite", icon: SiVite, level: "Proficient" },
-  { name: "Bootstrap", icon: SiBootstrap, level: "Proficient" },
-];
-
-function useTypewriter(words: string[], speed = 80, pause = 2000) {
-  const [displayed, setDisplayed] = useState("");
-  const [wordIdx, setWordIdx] = useState(0);
-  const [charIdx, setCharIdx] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = words[wordIdx];
-    let timeout: ReturnType<typeof setTimeout>;
-    if (!deleting && charIdx < current.length) {
-      timeout = setTimeout(() => setCharIdx((c) => c + 1), speed);
-    } else if (!deleting && charIdx === current.length) {
-      timeout = setTimeout(() => setDeleting(true), pause);
-    } else if (deleting && charIdx > 0) {
-      timeout = setTimeout(() => setCharIdx((c) => c - 1), speed / 2);
-    } else {
-      setDeleting(false);
-      setWordIdx((w) => (w + 1) % words.length);
-    }
-    setDisplayed(current.slice(0, charIdx));
-    return () => clearTimeout(timeout);
-  }, [charIdx, deleting, wordIdx, words, speed, pause]);
-
-  return displayed;
+function SectionLabel({
+  number,
+  children,
+}: {
+  number: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="section-label">
+      <span>{number}</span>
+      <span>{children}</span>
+    </div>
+  );
 }
 
-const staggerContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-};
+function ProjectCard({
+  project,
+}: {
+  project: (typeof PROJECTS)[number];
+}) {
+  return (
+    <motion.article
+      variants={fadeUp}
+      className={`project-card ${project.featured ? "project-featured" : ""}`}
+    >
+      <div className="project-card-top">
+        <span className="project-number">{project.number}</span>
+        <span className="project-category">{project.category}</span>
+      </div>
+
+      <div className="project-card-body">
+        <h3>{project.name}</h3>
+        <p className="project-description">{project.description}</p>
+
+        <div className="project-contribution">
+          <span>ENGINEERING NOTES</span>
+          <p>{project.contribution}</p>
+        </div>
+
+        <div className="project-tags">
+          {project.stack.map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="project-card-footer">
+        <span>INDEPENDENT PROJECT</span>
+
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.linkLabel}: ${project.name}`}
+          >
+            {project.linkLabel}
+            <ArrowUpRight size={15} />
+          </a>
+        ) : (
+          <span className="project-no-link">Case study in progress</span>
+        )}
+      </div>
+    </motion.article>
+  );
+}
 
 export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [formStatus, setFormStatus] = useState<
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
-  const heroRole = useTypewriter(
-    [
-      "Backend Engineer.",
-      "FastAPI Developer.",
-      "API Architect.",
-      "Open Source Contributor.",
-    ],
-    75,
-    2200,
-  );
 
-  const scrollTo = (id: string) => {
-    setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  const shouldReduceMotion = useReducedMotion();
+
+  const navigate = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("error");
+      return;
     }
-  };
 
-  const handleDownloadResume = () => {
-    const link = document.createElement("a");
-    link.href = "/resume.pdf";
-    link.download = "Injan_Thada_Resume.pdf";
-    link.click();
-  };
+    setStatus("sending");
 
-  const handleFormChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSendEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
-    setFormStatus("sending");
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        { from_name: form.name, from_email: form.email, message: form.message },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        serviceId,
+        templateId,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+        },
+        publicKey
       );
-      setFormStatus("success");
+
+      setStatus("success");
       setForm({ name: "", email: "", message: "" });
-      setTimeout(() => setFormStatus("idle"), 5000);
-    } catch (error) {
-      console.error("EmailJS Error:", error);
-      console.log(import.meta.env);
-      console.log(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
-
-      setFormStatus("error");
-
-      setTimeout(() => setFormStatus("idle"), 5000);
+    } catch {
+      setStatus("error");
     }
   };
 
-  return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30 selection:text-primary">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/5">
-        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <div
-            className="flex items-center gap-2 font-mono text-primary font-bold text-xl cursor-pointer"
-            onClick={() => scrollTo("hero")}
-          >
-            <Terminal className="w-6 h-6" />
-            <span>injan.dev</span>
-          </div>
+  const reveal = shouldReduceMotion
+    ? {}
+    : {
+        initial: "hidden",
+        whileInView: "visible",
+        viewport: { once: true, amount: 0.15 },
+        variants: {
+          hidden: {},
+          visible: {
+            transition: { staggerChildren: 0.12 },
+          },
+        },
+      };
 
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium font-mono text-muted-foreground">
-            <button
-              onClick={() => scrollTo("about")}
-              className="hover:text-primary transition-colors"
-              data-testid="nav-about"
-            >
-              /about
-            </button>
-            <button
-              onClick={() => scrollTo("projects")}
-              className="hover:text-primary transition-colors"
-              data-testid="nav-projects"
-            >
-              /projects
-            </button>
-            <button
-              onClick={() => scrollTo("skills")}
-              className="hover:text-primary transition-colors"
-              data-testid="nav-skills"
-            >
-              /skills
-            </button>
-            <button
-              onClick={() => scrollTo("contact")}
-              className="hover:text-primary transition-colors"
-              data-testid="nav-contact"
-            >
-              /contact
-            </button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="gap-2 border-primary/40 text-primary hover:bg-primary/10 font-mono"
-              onClick={() => setResumeOpen(true)}
-              data-testid="nav-resume"
-            >
-              <FileText className="w-3.5 h-3.5" /> Resume
-            </Button>
-          </div>
+  return (
+    <main className="portfolio">
+      {/* NAVIGATION */}
+      <header className="site-header">
+        <div className="site-container nav-inner">
+          <a
+            href="#hero"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("hero");
+            }}
+          >
+            <span className="brand-mark">IT.</span>
+            <span className="brand-name">INJAN THADA</span>
+          </a>
+
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {[
+              ["About", "about"],
+              ["Projects", "projects"],
+              ["Expertise", "expertise"],
+              ["Contact", "contact"],
+            ].map(([label, id]) => (
+              <button key={id} onClick={() => navigate(id)}>
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          <a className="nav-cta" href="#contact">
+            Let's talk <ArrowUpRight size={15} />
+          </a>
 
           <button
-            className="md:hidden text-foreground"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            data-testid="nav-mobile-toggle"
+            className="mobile-menu-button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
           >
-            {mobileMenuOpen ? <X /> : <Menu />}
+            {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
 
-        {/* Mobile menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden bg-background border-b border-white/5 absolute top-16 w-full flex flex-col font-mono text-sm py-4 px-6 gap-4 shadow-xl">
-            <button
-              onClick={() => scrollTo("about")}
-              className="text-left text-muted-foreground hover:text-primary"
-            >
-              /about
-            </button>
-            <button
-              onClick={() => scrollTo("projects")}
-              className="text-left text-muted-foreground hover:text-primary"
-            >
-              /projects
-            </button>
-            <button
-              onClick={() => scrollTo("skills")}
-              className="text-left text-muted-foreground hover:text-primary"
-            >
-              /skills
-            </button>
-            <button
-              onClick={() => scrollTo("contact")}
-              className="text-left text-muted-foreground hover:text-primary"
-            >
-              /contact
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setResumeOpen(true);
-              }}
-              className="text-left text-primary hover:text-primary/80"
-              data-testid="mobile-nav-resume"
-            >
-              /resume
-            </button>
-          </div>
+        {menuOpen && (
+          <nav className="mobile-nav" aria-label="Mobile navigation">
+            {[
+              ["About", "about"],
+              ["Projects", "projects"],
+              ["Expertise", "expertise"],
+              ["Contact", "contact"],
+            ].map(([label, id]) => (
+              <button key={id} onClick={() => navigate(id)}>
+                {label} <ArrowUpRight size={15} />
+              </button>
+            ))}
+          </nav>
         )}
-      </nav>
+      </header>
 
-      <main>
-        {/* Hero Section */}
-        <section
-          id="hero"
-          className="min-h-screen flex items-center pt-16 relative overflow-hidden"
-        >
-          {/* Animated dot-grid background */}
-          <div className="absolute inset-0 pointer-events-none" aria-hidden>
-            <svg
-              className="absolute inset-0 w-full h-full opacity-[0.04]"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <pattern
-                  id="grid"
-                  x="0"
-                  y="0"
-                  width="40"
-                  height="40"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle
-                    cx="1"
-                    cy="1"
-                    r="1"
-                    fill="currentColor"
-                    className="text-primary"
-                  />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#grid)" />
-            </svg>
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_70%_40%,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+      {/* HERO */}
+      <section id="hero" className="hero-section">
+        <div className="site-container">
+          <div className="hero-topline">
+            <span>SOFTWARE ENGINEER</span>
+            <span>INDEPENDENTLY BUILT · NEPAL</span>
           </div>
 
-          <div className="container mx-auto px-6 relative z-10">
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              animate="show"
-              className="max-w-3xl"
-            >
-              <motion.div
-                variants={fadeUp}
-                className="font-mono text-primary mb-4 flex items-center gap-2"
-              >
-                <span className="w-8 h-[1px] bg-primary"></span>
-                hello_world
-              </motion.div>
-              <motion.h1
-                variants={fadeUp}
-                className="text-5xl md:text-7xl font-bold mb-6 tracking-tight"
-              >
-                Injan Thada.
-                <br />
-                <span className="text-muted-foreground min-h-[1.2em] inline-block">
-                  {heroRole}
-                  <span className="animate-pulse text-primary">|</span>
-                </span>
-              </motion.h1>
-              <motion.p
-                variants={fadeUp}
-                className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl leading-relaxed"
-              >
-                Backend engineer with a focus on building reliable,
-                high-throughput APIs and distributed systems using{" "}
-                <strong className="text-foreground font-medium">FastAPI</strong>{" "}
-                and{" "}
-                <strong className="text-foreground font-medium">Python</strong>.
-                I care deeply about correctness, performance, and
-                maintainability — from database schema to deployment.
-              </motion.p>
+          <motion.div
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.14 } },
+            }}
+            className="hero-content"
+          >
+            <motion.p variants={fadeUp} className="hero-intro">
+              Engineering practical software, one system at a time.
+            </motion.p>
 
-              <motion.div
-                variants={fadeUp}
-                className="flex flex-wrap gap-4 font-mono"
-              >
-                <Button
-                  onClick={() => scrollTo("projects")}
-                  className="gap-2 h-12 px-6"
-                  data-testid="btn-view-projects"
-                >
-                  <Code2 className="w-4 h-4" />
-                  View Projects
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => setResumeOpen(true)}
-                  className="gap-2 h-12 px-6 border-primary/40 text-primary hover:bg-primary/10"
-                  data-testid="btn-resume"
-                >
-                  <FileText className="w-4 h-4" />
-                  View Resume
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => scrollTo("contact")}
-                  className="gap-2 h-12 px-6 border-white/10 hover:bg-white/5"
-                  data-testid="btn-contact"
-                >
-                  <Mail className="w-4 h-4" />
-                  Contact Me
-                </Button>
-              </motion.div>
-            </motion.div>
-          </div>
-        </section>
+            <motion.h1 variants={fadeUp}>
+              Thoughtful engineering.
+              <br />
+              <span>Useful software.</span>
+            </motion.h1>
 
-        {/* About Section */}
-        <section
-          id="about"
-          className="py-24 bg-secondary/30 border-y border-white/5"
-        >
-          <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-4xl"
-            >
-              <h2 className="text-3xl font-bold mb-8 flex items-center gap-3 font-mono">
-                <span className="text-primary">01.</span> About
-              </h2>
-              <div className="grid md:grid-cols-2 gap-12">
-                <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
-                  <p>
-                    I'm a backend software engineer with professional experience
-                    designing and shipping production APIs using{" "}
-                    <strong className="text-foreground font-medium">
-                      FastAPI
-                    </strong>{" "}
-                    and{" "}
-                    <strong className="text-foreground font-medium">
-                      Python
-                    </strong>
-                    . My work spans authentication services, real-time data
-                    pipelines, and ML inference APIs — systems where correctness
-                    and latency both matter.
-                  </p>
-                  <p>
-                    I approach every project with the same discipline: typed
-                    interfaces via Pydantic, async-first I/O, clean layered
-                    architecture, and observable deployments. I write code that
-                    other engineers can read, extend, and trust in production.
-                  </p>
-                  <p>
-                    Outside of work, I contribute to open-source tooling, write
-                    technical articles on FastAPI patterns, and continuously
-                    study distributed systems design.
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-6 bg-background rounded-lg border border-white/5 flex flex-col gap-3">
-                    <Server className="w-8 h-8 text-primary" />
-                    <h3 className="font-bold text-foreground">API Design</h3>
-                    <p className="text-sm text-muted-foreground">
-                      RESTful & WebSocket architectures
-                    </p>
-                  </div>
-                  <div className="p-6 bg-background rounded-lg border border-white/5 flex flex-col gap-3">
-                    <Database className="w-8 h-8 text-primary" />
-                    <h3 className="font-bold text-foreground">Data Layer</h3>
-                    <p className="text-sm text-muted-foreground">
-                      SQLAlchemy, Postgres, Redis
-                    </p>
-                  </div>
-                  <div className="p-6 bg-background rounded-lg border border-white/5 flex flex-col gap-3">
-                    <Layers className="w-8 h-8 text-primary" />
-                    <h3 className="font-bold text-foreground">
-                      Infrastructure
-                    </h3>
-                    <p className="text-sm text-muted-foreground">
-                      Docker, CI/CD, Linux
-                    </p>
-                  </div>
-                  <div className="p-6 bg-background rounded-lg border border-white/5 flex flex-col gap-3">
-                    <Code2 className="w-8 h-8 text-primary" />
-                    <h3 className="font-bold text-foreground">Code Quality</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Typing, Testing, Pydantic
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Projects Section */}
-        <section id="projects" className="py-32">
-          <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <h2 className="text-3xl font-bold mb-12 flex items-center gap-3 font-mono">
-                <span className="text-primary">02.</span> Selected Works
-              </h2>
-
-              <motion.div
-                className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-              >
-                {PROJECTS.map((project, i) => (
-                  <motion.div key={i} variants={fadeUp}>
-                    <Card className="bg-secondary/20 border-white/5 flex flex-col hover:border-primary/50 hover:shadow-[0_0_30px_-8px_hsl(var(--primary)/0.3)] transition-all group h-full">
-                      <CardHeader>
-                        <CardTitle className="text-xl font-bold group-hover:text-primary transition-colors">
-                          {project.title}
-                        </CardTitle>
-                        <CardDescription className="text-muted-foreground mt-2">
-                          {project.description}
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent className="flex-grow">
-                        <div className="flex flex-wrap gap-2 font-mono text-xs">
-                          {project.stack.map((tech, j) => (
-                            <span
-                              key={j}
-                              className="px-2 py-1 rounded bg-background text-primary border border-primary/20"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </CardContent>
-                      <CardFooter className="flex gap-3 pt-4 border-t border-white/5">
-                        <Dialog>
-                          <DialogTrigger asChild>
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              className="gap-2 w-full bg-background hover:bg-white/5 text-foreground"
-                              data-testid={`btn-demo-${i}`}
-                            >
-                              <Globe className="w-4 h-4" /> Live Demo
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent className="max-w-4xl w-[90vw] h-[80vh] flex flex-col bg-background border-white/10">
-                            <DialogHeader>
-                              <DialogTitle className="font-mono text-primary flex items-center gap-2">
-                                <Terminal className="w-4 h-4" /> {project.title}{" "}
-                                — Live Preview
-                              </DialogTitle>
-                            </DialogHeader>
-                            <div className="flex-grow rounded-md overflow-hidden border border-white/10 bg-black relative">
-                              <iframe
-                                src={project.url}
-                                className="absolute inset-0 w-full h-full"
-                                title={`${project.title} demo`}
-                              />
-                            </div>
-                          </DialogContent>
-                        </Dialog>
-
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="gap-2 w-full border-white/10 hover:bg-white/5"
-                          onClick={() =>
-                            window.open("https://github.com", "_blank")
-                          }
-                          data-testid={`btn-github-${i}`}
-                        >
-                          <Github className="w-4 h-4" /> GitHub
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Skills Section */}
-        <section
-          id="skills"
-          className="py-24 bg-secondary/30 border-y border-white/5"
-        >
-          <div className="container mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <h2 className="text-3xl font-bold mb-12 flex items-center gap-3 font-mono text-center justify-center">
-                <span className="text-primary">03.</span> Tech Stack
-              </h2>
-
-              <div className="max-w-5xl mx-auto space-y-12">
-                <div>
-                  <p className="font-mono text-xs text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
-                    <Server className="w-3.5 h-3.5" /> Backend &amp;
-                    Infrastructure
-                  </p>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    {BACKEND_SKILLS.map((skill, i) => (
-                      <div
-                        key={i}
-                        className="flex flex-col items-center gap-4 p-6 rounded-xl bg-background border border-white/5 hover:border-primary/30 transition-all hover:-translate-y-1"
-                      >
-                        <skill.icon className="w-12 h-12 text-muted-foreground hover:text-primary transition-colors" />
-                        <div className="text-center">
-                          <div className="font-bold text-foreground">
-                            {skill.name}
-                          </div>
-                          <div className="text-xs font-mono text-primary/70">
-                            {skill.level}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="font-mono text-xs text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5" /> Frontend
-                  </p>
-                  <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                    {FRONTEND_SKILLS.map((skill, i) => (
-                      <div
-                        key={i}
-                        className="flex flex-col items-center gap-4 p-6 rounded-xl bg-background border border-white/5 hover:border-primary/30 transition-all hover:-translate-y-1"
-                      >
-                        <skill.icon className="w-12 h-12 text-muted-foreground hover:text-primary transition-colors" />
-                        <div className="text-center">
-                          <div className="font-bold text-foreground">
-                            {skill.name}
-                          </div>
-                          <div className="text-xs font-mono text-primary/70">
-                            {skill.level}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="py-32 relative">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-primary/5 via-background to-background pointer-events-none" />
-          <div className="container mx-auto px-6 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl mx-auto text-center"
-            >
-              <h2 className="text-3xl font-bold mb-4 flex items-center gap-3 font-mono justify-center">
-                <span className="text-primary">04.</span> Init Connection
-              </h2>
-              <p className="text-muted-foreground mb-12 text-lg">
-                Currently open for new opportunities. Whether you have a
-                question or just want to say hi, my inbox is always open.
+            <motion.div variants={fadeUp} className="hero-bottom">
+              <p>
+                I'm Injan — a software engineer working across backend
+                systems and full-stack applications. I build products,
+                design APIs and work through the technical details that
+                make software dependable.
               </p>
 
-              <Card className="bg-background/50 border-white/10 backdrop-blur text-left">
-                <CardContent className="pt-6">
-                  {formStatus === "success" ? (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="flex flex-col items-center gap-4 py-12 text-center"
-                    >
-                      <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
-                        <Check className="w-8 h-8 text-primary" />
-                      </div>
-                      <h3 className="text-xl font-bold text-foreground">
-                        Message Sent
-                      </h3>
-                      <p className="text-muted-foreground font-mono text-sm">
-                        Thanks for reaching out — I'll get back to you shortly.
-                      </p>
-                    </motion.div>
-                  ) : (
-                    <form className="space-y-6" onSubmit={handleSendEmail}>
-                      {formStatus === "error" && (
-                        <div className="flex items-center gap-3 p-4 rounded-md bg-destructive/10 border border-destructive/30 text-sm font-mono text-destructive">
-                          <AlertCircle className="w-4 h-4 shrink-0" />
-                          Failed to send. Please try again or email directly.
-                        </div>
-                      )}
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label className="text-sm font-mono text-muted-foreground">
-                            Name
-                          </label>
-                          <Input
-                            name="name"
-                            value={form.name}
-                            onChange={handleFormChange}
-                            placeholder="John Doe"
-                            required
-                            className="bg-secondary/50 border-white/10 font-mono"
-                            data-testid="input-name"
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <label className="text-sm font-mono text-muted-foreground">
-                            Email
-                          </label>
-                          <Input
-                            name="email"
-                            type="email"
-                            value={form.email}
-                            onChange={handleFormChange}
-                            placeholder="john@example.com"
-                            required
-                            className="bg-secondary/50 border-white/10 font-mono"
-                            data-testid="input-email"
-                          />
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-mono text-muted-foreground">
-                          Message
-                        </label>
-                        <Textarea
-                          name="message"
-                          value={form.message}
-                          onChange={handleFormChange}
-                          placeholder="Hello..."
-                          required
-                          className="min-h-[150px] bg-secondary/50 border-white/10 font-mono"
-                          data-testid="input-message"
-                        />
-                      </div>
-                      <Button
-                        type="submit"
-                        disabled={formStatus === "sending"}
-                        className="w-full font-mono gap-2 h-12"
-                        data-testid="btn-submit-contact"
-                      >
-                        {formStatus === "sending" ? (
-                          <>
-                            <Loader2 className="w-4 h-4 animate-spin" />{" "}
-                            Sending...
-                          </>
-                        ) : (
-                          <>
-                            <SendHorizonal className="w-4 h-4" /> Send_Message()
-                          </>
-                        )}
-                      </Button>
-                    </form>
+              <div className="hero-actions">
+                <button
+                  className="button-primary"
+                  onClick={() => navigate("projects")}
+                >
+                  Explore my work <ArrowDownRight size={17} />
+                </button>
+
+                <button
+                  className="button-text"
+                  onClick={() => navigate("contact")}
+                >
+                  Get in touch <ArrowUpRight size={16} />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          <div className="hero-bottom-line">
+            <span>PYTHON / REACT / POSTGRESQL</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+          </div>
+        </div>
+      </section>
+
+      {/* INTRODUCTION */}
+      <section id="about" className="about-section section-spacing">
+        <div className="site-container">
+          <SectionLabel number="01">A LITTLE ABOUT MY WORK</SectionLabel>
+
+          <div className="about-layout">
+            <h2>
+              I care about
+              <span> how software</span> is built,
+              not just how it looks.
+            </h2>
+
+            <div className="about-copy">
+              <p>
+                My work sits primarily at the intersection of backend
+                development, data management and application engineering.
+                I enjoy taking a loosely defined problem and turning it
+                into a system with clear responsibilities and predictable
+                behaviour.
+              </p>
+
+              <p>
+                I've worked on projects involving payment processing,
+                staff authentication, database migrations, marketplace
+                workflows and operational software. Each has given me a
+                different opportunity to think about architecture,
+                integration and the realities of delivering a usable
+                application.
+              </p>
+
+              <p>
+                I'm continuing to deepen my engineering fundamentals,
+                particularly around backend architecture, database
+                reliability, testing and infrastructure.
+              </p>
+
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                Follow my work on GitHub <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="projects-section section-spacing">
+        <div className="site-container">
+          <SectionLabel number="02">SELECTED PROJECTS</SectionLabel>
+
+          <div className="section-heading-row">
+            <h2>Work worth looking into.</h2>
+            <p>
+              A selection of independent projects, experiments and
+              application development work.
+            </p>
+          </div>
+
+          <motion.div className="project-grid" {...reveal}>
+            {PROJECTS.map((project) => (
+              <ProjectCard key={project.number} project={project} />
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* EXPERTISE */}
+      <section id="expertise" className="expertise-section section-spacing">
+        <div className="site-container">
+          <SectionLabel number="03">TECHNICAL CAPABILITIES</SectionLabel>
+
+          <div className="section-heading-row">
+            <h2>Tools are useful. Understanding is essential.</h2>
+            <p>
+              Technologies I've worked with across my projects.
+              These are practical areas of development, not proficiency
+              rankings.
+            </p>
+          </div>
+
+          <div className="expertise-grid">
+            {EXPERTISE.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <article className="expertise-card" key={item.number}>
+                  <div className="expertise-card-top">
+                    <Icon size={22} strokeWidth={1.5} />
+                    <span>{item.number}</span>
+                  </div>
+
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+
+                  <div className="project-tags">
+                    {item.technologies.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="additional-skills">
+            <span>ALSO FAMILIAR WITH</span>
+            <p>
+              JavaScript · SQL · Django · Express · React Native ·
+              WebSockets · Firebase · Supabase · Git · OpenAPI
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* EDUCATION */}
+      <section className="education-section section-spacing">
+        <div className="site-container">
+          <SectionLabel number="04">EDUCATION</SectionLabel>
+
+          <div className="education-row">
+            <div>
+              <span className="project-category">UNDERGRADUATE DEGREE</span>
+              <h2>Computer Systems Engineering</h2>
+              <p>
+                BSc (Hons) · University of Sunderland
+              </p>
+              <p className="education-institution">
+                ISMT College
+              </p>
+            </div>
+
+            <span className="education-note">
+              TU equivalence certificate
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="contact-section section-spacing">
+        <div className="site-container">
+          <SectionLabel number="05">CONTACT</SectionLabel>
+
+          <div className="contact-layout">
+            <div className="contact-copy">
+              <h2>
+                Have a problem
+                <span> worth solving?</span>
+              </h2>
+
+              <p>
+                I'm interested in thoughtful engineering work,
+                collaborative projects and opportunities to contribute
+                to useful products.
+              </p>
+
+              <a href={`mailto:${LINKS.email}`} className="contact-email">
+                {LINKS.email} <ArrowUpRight size={17} />
+              </a>
+
+              <div className="social-links">
+                <a href={LINKS.github} target="_blank" rel="noreferrer">
+                  <Github size={19} /> GitHub
+                </a>
+                <a href={LINKS.linkedin} target="_blank" rel="noreferrer">
+                  <Linkedin size={19} /> LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-form-wrapper">
+              {status === "success" ? (
+                <div className="form-feedback">
+                  <CheckCircle2 size={30} />
+                  <h3>Message received.</h3>
+                  <p>Thank you for reaching out. I'll get back to you.</p>
+                  <button
+                    className="text-link"
+                    onClick={() => setStatus("idle")}
+                  >
+                    Send another message <ArrowRight size={15} />
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="contact-form">
+                  <div className="form-header">
+                    <span>GET IN TOUCH</span>
+                    <span>01 — 03</span>
+                  </div>
+
+                  <label>
+                    Your name
+                    <input
+                      name="name"
+                      value={form.name}
+                      onChange={(e) =>
+                        setForm({ ...form, name: e.target.value })
+                      }
+                      placeholder="How should I address you?"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Email address
+                    <input
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={(e) =>
+                        setForm({ ...form, email: e.target.value })
+                      }
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    What would you like to discuss?
+                    <textarea
+                      name="message"
+                      value={form.message}
+                      onChange={(e) =>
+                        setForm({ ...form, message: e.target.value })
+                      }
+                      placeholder="Tell me a little about your project or opportunity..."
+                      rows={5}
+                      required
+                    />
+                  </label>
+
+                  {status === "error" && (
+                    <div className="form-error" role="alert">
+                      <AlertCircle size={16} />
+                      Unable to send. Check the email configuration or
+                      contact me directly.
+                    </div>
                   )}
-                </CardContent>
-              </Card>
 
-              <div className="flex justify-center gap-6 mt-12">
-                {/* GitHub Link */}
-                <a
-                  href="https://github.com/MIMIIKK"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors border border-white/5"
-                  data-testid="link-github"
-                >
-                  <Github className="w-6 h-6" />
-                </a>
-
-                {/* LinkedIn Link */}
-                <a
-                  href="https://linkedin.com/in/ennzaen"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors border border-white/5"
-                  data-testid="link-linkedin"
-                >
-                  <Linkedin className="w-6 h-6" />
-                </a>
-
-                {/* Email Link (This one is already good, just change the email address) */}
-                <a
-                  href="mailto:ennzaen@gmail.com"
-                  className="p-3 rounded-full bg-secondary/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors border border-white/5"
-                  data-testid="link-email"
-                >
-                  <Mail className="w-6 h-6" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      </main>
-
-      {/* Resume Modal */}
-      <Dialog open={resumeOpen} onOpenChange={setResumeOpen}>
-        <DialogContent className="max-w-3xl w-[92vw] max-h-[90vh] overflow-y-auto bg-background border-white/10 text-foreground">
-          <DialogHeader>
-            <div className="flex items-center justify-between pr-6">
-              <DialogTitle className="font-mono text-primary flex items-center gap-2 text-lg">
-                <FileText className="w-5 h-5" /> Injan Thada — Resume
-              </DialogTitle>
-              <Button
-                size="sm"
-                className="gap-2 font-mono"
-                onClick={handleDownloadResume}
-                data-testid="btn-download-resume"
-              >
-                <Download className="w-4 h-4" /> Download PDF
-              </Button>
-            </div>
-          </DialogHeader>
-
-          <Separator className="bg-white/10 my-2" />
-
-          {/* Resume Body */}
-          <div className="space-y-8 py-2 font-sans">
-            {/* Header */}
-            <div>
-              <h1 className="text-3xl font-bold tracking-tight">Injan Thada</h1>
-              <p className="text-primary font-mono mt-1">
-                Backend Engineer · FastAPI Specialist
-              </p>
-              <div className="flex flex-wrap gap-4 mt-3 text-sm text-muted-foreground font-mono">
-                <span className="flex items-center gap-1">
-                  <Mail className="w-3.5 h-3.5" /> ennzaen@gmail.com
-                </span>
-                <span className="flex items-center gap-1">
-                  <Github className="w-3.5 h-3.5" /> https://github.com/MIMIIKK
-                </span>
-                <span className="flex items-center gap-1">
-                  <Linkedin className="w-3.5 h-3.5" /> linkedin.com/in/ennzaen
-                </span>
-                <span className="flex items-center gap-1">
-                  <Globe className="w-3.5 h-3.5" /> injanthada.com.np
-                </span>
-              </div>
-            </div>
-
-            <Separator className="bg-white/10" />
-
-            {/* Summary */}
-            <div>
-              <h2 className="text-xs font-mono text-primary uppercase tracking-widest mb-3 flex items-center gap-2">
-                <Award className="w-3.5 h-3.5" /> Professional Summary
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Backend software engineer with 4+ years of experience designing
-                and delivering production-grade REST APIs and microservices
-                using <strong className="text-foreground">FastAPI</strong> and{" "}
-                <strong className="text-foreground">Python</strong>. Specializes
-                in async Python systems, relational and in-memory data layers
-                (PostgreSQL, Redis), and containerized deployments. Consistent
-                track record of reducing API latency, improving system
-                reliability, and building architectures that scale with product
-                demand.
-              </p>
-            </div>
-
-            <Separator className="bg-white/10" />
-
-            {/* Experience */}
-            <div>
-              <h2 className="text-xs font-mono text-primary uppercase tracking-widest mb-5 flex items-center gap-2">
-                <Briefcase className="w-3.5 h-3.5" /> Work Experience
-              </h2>
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="font-bold text-foreground">
-                        Senior Backend Engineer
-                      </h3>
-                      <p className="text-primary font-mono text-sm">
-                        TechCore Solutions
-                      </p>
-                    </div>
-                    <Badge
-                      variant="outline"
-                      className="font-mono text-xs border-white/20 text-muted-foreground shrink-0"
-                    >
-                      Jan 2024 – Present
-                    </Badge>
-                  </div>
-                  <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground list-none">
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Architected
-                      and led delivery of a multi-tenant authentication platform
-                      serving 200k+ users, built on FastAPI with JWT rotation
-                      and Redis token blacklisting.
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Reduced
-                      average API response time by 38% through async SQLAlchemy
-                      2.0 migration and strategic query optimization using
-                      PostgreSQL EXPLAIN ANALYZE.
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Established
-                      team-wide code review standards for Python typing,
-                      Pydantic schema design, and FastAPI dependency injection
-                      patterns.
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="font-bold text-foreground">
-                        Backend Engineer
-                      </h3>
-                      <p className="text-primary font-mono text-sm">
-                        DataStream Labs
-                      </p>
-                    </div>
-                    <Badge
-                      variant="outline"
-                      className="font-mono text-xs border-white/20 text-muted-foreground shrink-0"
-                    >
-                      Mar 2022 – Dec 2023
-                    </Badge>
-                  </div>
-                  <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground list-none">
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Built a
-                      real-time WebSocket API supporting 10,000+ concurrent
-                      connections, using Redis Pub/Sub for cross-instance
-                      message routing.
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Developed an
-                      ML model serving layer wrapping Scikit-learn classifiers
-                      behind a versioned FastAPI interface with Redis prediction
-                      caching.
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Maintained
-                      full Docker-based CI/CD pipelines on GitHub Actions,
-                      reducing deployment cycle time by 50%.
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="font-bold text-foreground">
-                        Junior Python Developer
-                      </h3>
-                      <p className="text-primary font-mono text-sm">
-                        Nexus Software
-                      </p>
-                    </div>
-                    <Badge
-                      variant="outline"
-                      className="font-mono text-xs border-white/20 text-muted-foreground shrink-0"
-                    >
-                      Jun 2021 – Feb 2022
-                    </Badge>
-                  </div>
-                  <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground list-none">
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Contributed
-                      to an e-commerce REST API handling product catalog,
-                      inventory, and Stripe payment processing.
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary mt-1">▸</span> Wrote
-                      integration tests using pytest and maintained API
-                      documentation via OpenAPI schemas.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <Separator className="bg-white/10" />
-
-            {/* Education */}
-            <div>
-              <h2 className="text-xs font-mono text-primary uppercase tracking-widest mb-4 flex items-center gap-2">
-                <GraduationCap className="w-3.5 h-3.5" /> Education
-              </h2>
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-bold text-foreground">
-                    BSc (Hons) Computer Systems Engineering
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    Faculty of Science and Technology
-                  </p>
-                </div>
-                <Badge
-                  variant="outline"
-                  className="font-mono text-xs border-white/20 text-muted-foreground shrink-0"
-                >
-                  2022 – 2025
-                </Badge>
-              </div>
-            </div>
-
-            <Separator className="bg-white/10" />
-
-            {/* Skills */}
-            <div>
-              <h2 className="text-xs font-mono text-primary uppercase tracking-widest mb-4 flex items-center gap-2">
-                <Code2 className="w-3.5 h-3.5" /> Technical Skills
-              </h2>
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                {[
-                  {
-                    label: "Languages",
-                    value: "Python, TypeScript, SQL, Bash",
-                  },
-                  { label: "Backend", value: "FastAPI, SQLAlchemy, Pydantic" },
-                  {
-                    label: "Frontend",
-                    value: "React, React Native, Vite, Bootstrap",
-                  },
-                  { label: "Databases", value: "PostgreSQL, Redis, SQLite" },
-                  {
-                    label: "Infrastructure",
-                    value: "Docker, Linux, GitHub Actions",
-                  },
-                  { label: "Protocols", value: "REST, WebSocket, OpenAPI" },
-                ].map((item, i) => (
-                  <div key={i} className="flex gap-2">
-                    <span className="font-mono text-primary text-xs w-28 shrink-0 pt-0.5">
-                      {item.label}
-                    </span>
-                    <span className="text-muted-foreground">{item.value}</span>
-                  </div>
-                ))}
-              </div>
+                  <button
+                    type="submit"
+                    className="button-primary form-submit"
+                    disabled={status === "sending"}
+                  >
+                    {status === "sending" ? (
+                      <>
+                        <Loader2 className="animate-spin" size={17} />
+                        Sending
+                      </>
+                    ) : (
+                      <>
+                        Send message <ArrowUpRight size={17} />
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
-        </DialogContent>
-      </Dialog>
+        </div>
+      </section>
 
-      <footer className="py-8 border-t border-white/5 text-center font-mono text-sm text-muted-foreground bg-background">
-        <p className="mt-2 flex items-center justify-center gap-2 opacity-50">
-          <Terminal className="w-3 h-3" />
-          Injan Thada &copy; {new Date().getFullYear()}
-        </p>
+      {/* FOOTER */}
+      <footer className="site-footer">
+        <div className="site-container footer-inner">
+          <a href="#hero" className="brand">
+            <span className="brand-mark">IT.</span>
+            <span className="brand-name">INJAN THADA</span>
+          </a>
+
+          <span>Designed and developed with intention.</span>
+
+          <span>
+            © {new Date().getFullYear()} Injan Thada
+          </span>
+        </div>
       </footer>
-    </div>
+    </main>
   );
 }
