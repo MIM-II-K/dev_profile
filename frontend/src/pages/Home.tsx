@@ -61,55 +61,110 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 
+
 const PROJECTS = [
+  // ==========================================
+  // FEATURED PROJECTS — RECENT ENGINEERING WORK
+  // ==========================================
+
   {
-    title: "AI Solutions",
+    title: "Lumniscate",
     description:
-      "Production-grade authentication and identity platform designed as a reusable SaaS solution for any industry. Provides secure JWT-based authentication with access/refresh token rotation, role-based access control (RBAC), and Redis-backed token blacklisting for real-time session invalidation. Built to be integrated into production systems as a standalone identity service for web and mobile applications, supporting scalable multi-client usage.",
-    stack: ["Django", "PostgreSQL", "Redis", "React"],
-    url: "https://ai-solutions-ten.vercel.app",
+      "A configurable business software marketplace that allows businesses to explore software solutions, preview interactive demos, configure packages and add-ons, and request customized implementations. Built with a React and TypeScript frontend, FastAPI backend, and Supabase infrastructure. Focused on modular software delivery, configurable pricing, and a scalable marketplace architecture.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "Supabase",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic",
+    ],
+    url: "https://lumniscate.vercel.app",
   },
+
+  {
+    title: "Hospital Management System",
+    description:
+      "A hospital management platform built around a modular backend architecture and centralized staff authentication. The project involves migrating from SQLite to Supabase PostgreSQL, implementing database migrations with Alembic, managing staff roles, and containerizing application services with Docker.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Supabase",
+      "Alembic",
+      "Docker",
+    ],
+  },
+
+  {
+    title: "Payment Integration Lab",
+    description:
+      "A backend payment processing system developed to explore reliable transaction lifecycles and payment gateway integration. Implements eSewa sandbox payments, order and payment attempt management, signed callback verification, idempotent transaction processing, and automated testing.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic",
+      "eSewa",
+      "Pytest",
+    ],
+  },
+
+  {
+    title: "Restaurant POS System",
+    description:
+      "A restaurant point-of-sale and operations platform designed around a practical mobile-first workflow. Supports owner and kitchen staff roles, authentication, table-based order management, and coordination between restaurant operations and backend services.",
+    stack: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Express",
+      "FastAPI",
+      "JWT",
+    ],
+  },
+
+  {
+    title: "NepalPay Municipal Billing",
+    description:
+      "A municipal QR payment architecture designed to connect centralized merchant payment processing with ward-level billing identification. The proposed workflow maps payments to individual wards, billing subjects, and service issues while maintaining a centralized merchant arrangement.",
+    stack: [
+      "QR Payments",
+      "Payment Integration",
+      "Merchant Mapping",
+      "Database Architecture",
+      "Municipal Billing",
+    ],
+  },
+
+  // ==========================================
+  // PREVIOUS PROJECTS
+  // ==========================================
+
   {
     title: "NGAU Bazaar",
     description:
-      "Scalable backend system for a multi-vendor marketplace with real-time communication capabilities. Implements WebSocket-based multi-room chat and Redis Pub/Sub for cross-instance synchronization, enabling horizontal scaling without sticky sessions. Includes persistent messaging with PostgreSQL.",
+      "A culturally rooted e-commerce and marketplace platform focused on Magar traditions, organic products, and handmade crafts. The broader system explores marketplace functionality, user authentication, and real-time communication using WebSocket connections and Redis Pub/Sub.",
     stack: [
       "FastAPI",
+      "Django",
+      "React",
       "PostgreSQL",
       "Redis",
       "WebSocket",
       "Supabase",
-      "React",
-      "Render",
     ],
     url: "https://ngau-bazaar.vercel.app",
-  },
-  {
-    title: "E-Commerce REST API",
-    description:
-      "Full-featured e-commerce backend system supporting product catalog, inventory management, order lifecycle, and Stripe payment integration. Includes asynchronous background tasks for order confirmation emails and inventory reconciliation to improve performance and responsiveness.",
-    stack: ["FastAPI", "PostgreSQL", "Stripe"],
-    url: "https://fastapi.tiangolo.com/tutorial/",
-  },
-  {
-    title: "ML Model Serving API",
-    description:
-      "Low-latency machine learning inference API built around Scikit-learn models. Features Redis-backed caching to eliminate redundant computations, versioned inference endpoints for model lifecycle management, and structured logging for monitoring model performance and drift signals.",
-    stack: ["FastAPI", "Redis", "NumPy", "Scikit-learn"],
-    url: "https://fastapi.tiangolo.com/tutorial/",
-  },
-  {
-    title: "URL Shortener Service",
-    description:
-      "High-throughput URL shortening service optimized for sub-millisecond redirect resolution using Redis in-memory storage. Includes asynchronous analytics pipeline for click tracking and reporting, designed for scalable, event-driven traffic handling.",
-    stack: ["FastAPI", "Redis", "SQLite"],
-    url: "https://fastapi.tiangolo.com/tutorial/",
   },
 
   {
     title: "Studio Arch",
     description:
-      "A visual-first portfolio platform designed for an architect to present architectural projects, photography, studio information, and project case studies through a refined editorial interface. The platform combines a modern responsive frontend with a FastAPI backend, Firebase Firestore for content management, and Supabase for supporting services. Built with a focus on performance, responsive image presentation, maintainable architecture, and a seamless experience for showcasing architectural work.",
+      "A visual-first portfolio platform designed for an architecture studio to showcase architectural projects, photography, and project case studies. Combines a responsive React frontend with a FastAPI backend, Firebase Firestore content management, and Supabase supporting services.",
     stack: [
       "React",
       "TypeScript",
@@ -120,7 +175,21 @@ const PROJECTS = [
     ],
     url: "https://studioarch-np.vercel.app",
   },
+
+  {
+    title: "AI Solutions",
+    description:
+      "A web-based AI solutions platform exploring virtual assistant experiences and digital product prototyping. The project includes a web interface for presenting AI-oriented services and product information.",
+    stack: [
+      "React",
+      "Django",
+      "SQLite",
+      "JavaScript",
+    ],
+    url: "https://ai-solutions-ten.vercel.app",
+  },
 ];
+
 
 const BACKEND_SKILLS = [
   { name: "Python", icon: SiPython, level: "Expert" },
